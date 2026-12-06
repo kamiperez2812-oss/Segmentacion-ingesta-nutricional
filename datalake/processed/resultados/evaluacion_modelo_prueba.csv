@@ -1,0 +1,2 @@
+﻿modelo,numero_clusters,silhouette,davies_bouldin,calinski_harabasz
+K-Means,3,0.2231525957729513,1.874468296511558,288.26910053041473

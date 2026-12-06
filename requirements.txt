@@ -1,0 +1,22 @@
+# Manipulación y análisis de datos
+numpy
+pandas
+
+# Machine Learning y preprocesamiento
+scikit-learn
+
+# Visualización
+plotly
+
+# Descarga de datos
+kagglehub
+
+# Persistencia de modelos
+joblib
+
+# Logging
+rich
+
+# Entorno de notebooks
+jupyter
+ipykernel

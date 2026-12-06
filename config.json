@@ -1,0 +1,105 @@
+
+{
+    "proyecto": {
+        "nombre": "segmentacion_nutricional",
+        "semilla_aleatoria": 42
+    },
+
+    "rutas": {
+        "directorio_raw": "datalake/raw",
+        "directorio_reports": "reports/graficos",
+        "directorio_processed": "datalake/processed",
+        "directorio_resultados": "datalake/processed/resultados",
+        "directorio_modelos": "models",
+        "nombre_archivo_raw": "vitamin_deficiency.csv",
+        "nombre_modelo_final": "modelo_final.joblib"
+    },
+
+    "datos": {
+        "fuente": "kaggle",
+        "identificador_dataset": "nudratabbas/vitamin-deficiency-disease-prediction-dataset",
+        "nombre_archivo": "vitamin_deficiency_disease_dataset_20260123.csv"
+    },
+
+    "variables": {
+        "ingesta": [
+            "vitamin_a_percent_rda",
+            "vitamin_c_percent_rda",
+            "vitamin_d_percent_rda",
+            "vitamin_e_percent_rda",
+            "vitamin_b12_percent_rda",
+            "folate_percent_rda",
+            "calcium_percent_rda",
+            "iron_percent_rda"
+        ],
+
+        "numericas": [
+            "age",
+            "bmi"
+        ],
+
+        "categoricas": [
+            "gender",
+            "latitude_region",
+            "diet_type",
+            "smoking_status",
+            "exercise_level",
+            "sun_exposure",
+            "income_level"
+        ],
+
+        "binarias": [
+            "has_night_blindness",
+            "has_fatigue",
+            "has_bleeding_gums",
+            "has_bone_pain",
+            "has_muscle_weakness",
+            "has_numbness_tingling",
+            "has_memory_problems",
+            "has_pale_skin",
+            "has_multiple_deficiencies"
+        ],
+
+        "columna_objetivo": "disease_diagnosis",
+        "columna_cluster": "cluster_ingesta"
+    },
+
+    "entrenamiento": {
+        "tamano_prueba": 0.20,
+        "validar_semilla": true
+    },
+
+    "modelos": {
+        "baseline": {
+            "algoritmo": "kmeans",
+            "numero_clusters": 2
+        },
+
+        "kmeans": {
+            "numero_clusters": 3,
+            "numero_inicializaciones": 20,
+            "rango_clusters": [2, 3, 4, 5, 6, 7]
+        },
+
+        "gmm": {
+            "numero_clusters": 3,
+            "numero_inicializaciones": 10,
+            "tipo_covarianza": "full"
+        }
+    },
+
+    "preprocesamiento": {
+        "umbral_nulos": 0.20,
+        "estrategias_imputacion": {
+            "numericas": "median",
+            "categoricas": "most_frequent",
+            "binarias": "most_frequent"
+        },
+        "escalado": "standard",
+        "valores_constantes": {
+            "numericas": 0,
+            "categoricas": "Sin dato",
+            "binarias": 0
+        }
+    }
+}
